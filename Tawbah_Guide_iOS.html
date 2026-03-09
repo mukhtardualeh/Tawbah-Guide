@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tawbah Guide">
+<title>Tawbah — Complete Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep-green: #0f2318;
+    --forest: #1a3c2a;
+    --mid-green: #2d5a3d;
+    --sage: #4a7c5e;
+    --pale-green: #d4ead9;
+    --mint: #f0f7f2;
+    --gold: #c9a84c;
+    --light-gold: #e8c97a;
+    --pale-gold: #f7edd0;
+    --cream: #faf7f0;
+    --warm-white: #fefcf8;
+    --text-dark: #1a1a1a;
+    --text-mid: #3d3d3d;
+    --text-soft: #6b6b6b;
+    --tab-h: 72px;
+    --header-h: 56px;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HEADER ─────────────────────────────────────────────────── */
+  .app-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: var(--deep-green);
+    padding-top: var(--safe-top);
+    height: calc(var(--header-h) + var(--safe-top));
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 0;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .header-inner {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px 14px;
+    gap: 10px;
+  }
+
+  .header-ornament {
+    color: var(--gold);
+    font-size: 16px;
+    opacity: 0.7;
+  }
+
+  .header-title {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--light-gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ── SCROLL CONTAINER ───────────────────────────────────────── */
+  .scroll-container {
+    padding-top: calc(var(--header-h) + var(--safe-top));
+    padding-bottom: calc(var(--tab-h) + var(--safe-bottom) + 16px);
+    min-height: 100dvh;
+  }
+
+  /* ── SECTIONS ───────────────────────────────────────────────── */
+  .section { display: none; animation: fadeUp 0.35s ease; }
+  .section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── HERO BANNER ────────────────────────────────────────────── */
+  .hero {
+    background: linear-gradient(160deg, var(--deep-green) 0%, var(--forest) 60%, #243d2e 100%);
+    padding: 36px 24px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 26px;
+    color: var(--light-gold);
+    margin-bottom: 14px;
+    line-height: 1.7;
+    direction: rtl;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--warm-white);
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+
+  .hero-subtitle {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.6);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  .hero-divider {
+    margin: 18px auto;
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .hero-ayah {
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-top: 20px;
+  }
+
+  .hero-ayah-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 17px;
+    color: var(--light-gold);
+    direction: rtl;
+    line-height: 1.9;
+    margin-bottom: 8px;
+  }
+
+  .hero-ayah-english {
+    font-size: 13px;
+    font-style: italic;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.5;
+  }
+
+  /* ── SECTION HEADER ─────────────────────────────────────────── */
+  .section-header {
+    background: linear-gradient(135deg, var(--forest) 0%, var(--mid-green) 100%);
+    padding: 22px 20px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(201,168,76,0.2);
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .section-header-text h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--light-gold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .section-header-text p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    font-style: italic;
+    margin-top: 2px;
+    font-weight: 300;
+  }
+
+  /* ── CARDS ──────────────────────────────────────────────────── */
+  .cards-wrap { padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 14px; }
+
+  .card {
+    background: var(--warm-white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(15,35,24,0.08), 0 1px 4px rgba(15,35,24,0.04);
+    border: 1px solid rgba(15,35,24,0.06);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .card:active { transform: scale(0.99); box-shadow: 0 1px 8px rgba(15,35,24,0.06); }
+
+  .card-number-bar {
+    background: linear-gradient(90deg, var(--mid-green), var(--sage));
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-num {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--light-gold);
+    letter-spacing: 0.1em;
+    opacity: 0.9;
+  }
+
+  .card-name {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    color: rgba(255,255,255,0.9);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    flex: 1;
+  }
+
+  .card-body { padding: 18px 18px 16px; }
+
+  .arabic-text {
+    font-family: 'Amiri', serif;
+    font-size: 22px;
+    line-height: 2.0;
+    color: var(--deep-green);
+    direction: rtl;
+    text-align: right;
+    background: linear-gradient(135deg, var(--pale-gold) 0%, #fef6e4 100%);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .english-text {
+    font-size: 15px;
+    font-style: italic;
+    color: var(--text-mid);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 12px;
+    padding: 0 2px;
+  }
+
+  .source-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--mint);
+    border: 1px solid var(--pale-green);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11px;
+    color: var(--mid-green);
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .source-dot { width: 5px; height: 5px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+
+  .source-note {
+    font-size: 12px;
+    color: var(--text-soft);
+    font-style: italic;
+    line-height: 1.5;
+    margin-top: 8px;
+    padding: 10px 14px;
+    background: var(--mint);
+    border-radius: 10px;
+    border-left: 3px solid var(--sage);
+  }
+
+  /* ── CONDITIONS ─────────────────────────────────────────────── */
+  .condition-card {
+    background: var(--warm-white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(15,35,24,0.08);
+    border: 1px solid rgba(15,35,24,0.06);
+    margin-bottom: 14px;
+  }
+
+  .condition-header {
+    background: linear-gradient(90deg, var(--deep-green), var(--forest));
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .condition-num {
+    width: 32px;
+    height: 32px;
+    background: var(--gold);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--deep-green);
+    flex-shrink: 0;
+  }
+
+  .condition-title {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    color: var(--light-gold);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .condition-arabic-name {
+    font-family: 'Amiri', serif;
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    direction: rtl;
+    margin-top: 2px;
+  }
+
+  .condition-body { padding: 16px 18px; }
+
+  .condition-explanation {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text-mid);
+    margin-bottom: 12px;
+    font-weight: 300;
+  }
+
+  .condition-evidence {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--text-soft);
+    line-height: 1.6;
+    padding: 10px 14px;
+    background: var(--mint);
+    border-radius: 10px;
+    border-left: 3px solid var(--gold);
+  }
+
+  /* ── HADITHS ─────────────────────────────────────────────────── */
+  .hadith-card {
+    background: var(--warm-white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(15,35,24,0.08);
+    border: 1px solid rgba(15,35,24,0.06);
+    margin-bottom: 14px;
+  }
+
+  .hadith-theme {
+    background: linear-gradient(90deg, var(--forest), var(--mid-green));
+    padding: 12px 18px;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    color: var(--light-gold);
+    letter-spacing: 0.06em;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .hadith-body { padding: 18px 18px 16px; }
+
+  .hadith-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .hadith-text strong {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--deep-green);
+  }
+
+  /* ── DHIKR ───────────────────────────────────────────────────── */
+  .dhikr-card {
+    background: var(--warm-white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(15,35,24,0.08);
+    border: 1px solid rgba(15,35,24,0.06);
+    margin-bottom: 14px;
+  }
+
+  .dhikr-top {
+    background: linear-gradient(90deg, var(--mid-green), var(--sage));
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .dhikr-name { font-family: 'Cinzel', serif; font-size: 12px; color: white; font-weight: 400; letter-spacing: 0.04em; }
+
+  .dhikr-count {
+    background: var(--gold);
+    color: var(--deep-green);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .dhikr-body { padding: 16px 18px; }
+
+  /* ── CHECKLIST ───────────────────────────────────────────────── */
+  .checklist-section-header {
+    background: linear-gradient(90deg, var(--deep-green), var(--forest));
+    padding: 12px 20px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--light-gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .checklist-item {
+    background: var(--warm-white);
+    padding: 16px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    transition: background 0.15s;
+  }
+
+  .checklist-item:last-child { border-bottom: none; }
+  .checklist-item.checked { background: var(--mint); }
+
+  .check-box {
+    width: 26px;
+    height: 26px;
+    border: 2px solid var(--mid-green);
+    border-radius: 7px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 1px;
+  }
+
+  .check-box.checked {
+    background: var(--mid-green);
+    border-color: var(--mid-green);
+  }
+
+  .check-box.checked::after {
+    content: '✓';
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  .check-num {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    color: var(--text-soft);
+    font-weight: 600;
+    margin-top: 6px;
+    min-width: 16px;
+    flex-shrink: 0;
+  }
+
+  .check-text {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-mid);
+    font-weight: 300;
+    flex: 1;
+  }
+
+  .check-text em {
+    font-style: normal;
+    color: var(--mid-green);
+    font-weight: 600;
+  }
+
+  .checklist-group {
+    background: var(--warm-white);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(15,35,24,0.08);
+    border: 1px solid rgba(15,35,24,0.06);
+    margin-bottom: 14px;
+  }
+
+  /* ── BOTTOM NAV ──────────────────────────────────────────────── */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(15,35,24,0.97);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    padding-bottom: var(--safe-bottom);
+    display: flex;
+    align-items: stretch;
+  }
+
+  .nav-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 10px 4px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    min-height: var(--tab-h);
+    transition: background 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .nav-btn:active { background: rgba(255,255,255,0.05); }
+
+  .nav-icon {
+    font-size: 20px;
+    line-height: 1;
+    transition: transform 0.2s;
+  }
+
+  .nav-btn.active .nav-icon { transform: scale(1.1); }
+
+  .nav-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.2;
+    transition: color 0.2s;
+  }
+
+  .nav-btn.active .nav-label { color: var(--light-gold); }
+  .nav-btn.active .nav-icon { filter: drop-shadow(0 0 6px rgba(201,168,76,0.5)); }
+
+  /* ── WELCOME SCREEN ──────────────────────────────────────────── */
+  .welcome-features {
+    padding: 20px 16px 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .feature-tile {
+    background: var(--warm-white);
+    border-radius: 14px;
+    padding: 16px 14px;
+    border: 1px solid rgba(15,35,24,0.06);
+    box-shadow: 0 2px 12px rgba(15,35,24,0.06);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .feature-tile:active { transform: scale(0.97); }
+
+  .feature-icon { font-size: 24px; margin-bottom: 8px; }
+
+  .feature-title {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--deep-green);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+
+  .feature-desc {
+    font-size: 12px;
+    color: var(--text-soft);
+    font-style: italic;
+    line-height: 1.4;
+    font-weight: 300;
+  }
+
+  .quran-banner {
+    margin: 0 16px 16px;
+    background: linear-gradient(135deg, var(--deep-green), var(--forest));
+    border-radius: 16px;
+    padding: 20px 20px;
+    text-align: center;
+    border: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .quran-banner-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 20px;
+    color: var(--light-gold);
+    direction: rtl;
+    line-height: 1.9;
+    margin-bottom: 10px;
+  }
+
+  .quran-banner-english {
+    font-size: 13px;
+    font-style: italic;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .quran-banner-ref {
+    margin-top: 8px;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    opacity: 0.8;
+  }
+
+  /* ── UTILITY ─────────────────────────────────────────────────── */
+  .spacer-sm { height: 8px; }
+  .spacer { height: 16px; }
+
+  .tip-bar {
+    margin: 0 16px 16px;
+    background: var(--pale-gold);
+    border-radius: 12px;
+    padding: 14px 16px;
+    border-left: 4px solid var(--gold);
+    font-size: 13px;
+    font-style: italic;
+    color: var(--text-mid);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .tip-bar strong { font-style: normal; color: var(--forest); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="app-header">
+  <div class="header-inner">
+    <span class="header-ornament">✦</span>
+    <span class="header-title">Tawbah — Complete Guide</span>
+    <span class="header-ornament">✦</span>
+  </div>
+</header>
+
+<!-- SCROLL CONTAINER -->
+<div class="scroll-container">
+
+  <!-- ══ HOME ═══════════════════════════════════════════════════ -->
+  <section class="section active" id="sec-home">
+    <div class="hero">
+      <div class="hero-arabic">التَّوْبَةُ النَّصُوحُ</div>
+      <div class="hero-title">Sincere Repentance</div>
+      <div class="hero-subtitle">A complete guide to returning to Allah</div>
+      <div class="hero-divider"></div>
+      <div class="hero-ayah">
+        <div class="hero-ayah-arabic">إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ</div>
+        <div class="hero-ayah-english">Verily, Allah loves those who constantly repent and loves those who purify themselves.</div>
+        <div class="quran-banner-ref" style="margin-top:8px;">Quran 2:222</div>
+      </div>
+    </div>
+
+    <div class="welcome-features">
+      <div class="feature-tile" onclick="switchTab('conditions')">
+        <div class="feature-icon">📋</div>
+        <div class="feature-title">Conditions</div>
+        <div class="feature-desc">What makes tawbah valid</div>
+      </div>
+      <div class="feature-tile" onclick="switchTab('duas')">
+        <div class="feature-icon">🤲</div>
+        <div class="feature-title">Duas</div>
+        <div class="feature-desc">Prophetic supplications</div>
+      </div>
+      <div class="feature-tile" onclick="switchTab('nafs')">
+        <div class="feature-icon">🛡️</div>
+        <div class="feature-title">Nafs Duas</div>
+        <div class="feature-desc">Control of desires</div>
+      </div>
+      <div class="feature-tile" onclick="switchTab('dhikr')">
+        <div class="feature-icon">📿</div>
+        <div class="feature-title">Dhikr</div>
+        <div class="feature-desc">Post-tawbah remembrance</div>
+      </div>
+      <div class="feature-tile" onclick="switchTab('hadiths')">
+        <div class="feature-icon">📖</div>
+        <div class="feature-title">Hadiths</div>
+        <div class="feature-desc">On mercy and the door of tawbah</div>
+      </div>
+      <div class="feature-tile" onclick="switchTab('checklist')">
+        <div class="feature-icon">✅</div>
+        <div class="feature-title">Checklist</div>
+        <div class="feature-desc">Step-by-step walkthrough</div>
+      </div>
+    </div>
+
+    <div class="quran-banner">
+      <div class="quran-banner-arabic">قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَى أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ</div>
+      <div class="quran-banner-english">Say: O My servants who have transgressed against themselves — do not despair of the mercy of Allah.</div>
+      <div class="quran-banner-ref">Quran 39:53</div>
+    </div>
+  </section>
+
+  <!-- ══ CONDITIONS ═════════════════════════════════════════════ -->
+  <section class="section" id="sec-conditions">
+    <div class="section-header">
+      <div class="section-icon">📋</div>
+      <div class="section-header-text">
+        <h2>Conditions of Tawbah</h2>
+        <p>What must be present for repentance to be accepted</p>
+      </div>
+    </div>
+    <div class="cards-wrap">
+
+      <div class="condition-card">
+        <div class="condition-header">
+          <div class="condition-num">1</div>
+          <div>
+            <div class="condition-title">Al-Nadam — Remorse</div>
+            <div class="condition-arabic-name">النَّدَم</div>
+          </div>
+        </div>
+        <div class="condition-body">
+          <div class="condition-explanation">You must feel genuine regret and sorrow in your heart for having committed the sin. Without true remorse, the act of repentance is hollow.</div>
+          <div class="condition-evidence">"Remorse is repentance." — Ibn Majah 4252, authenticated by Al-Albani</div>
+        </div>
+      </div>
+
+      <div class="condition-card">
+        <div class="condition-header">
+          <div class="condition-num">2</div>
+          <div>
+            <div class="condition-title">Al-Iqla' — Ceasing the Sin</div>
+            <div class="condition-arabic-name">الإقلاع</div>
+          </div>
+        </div>
+        <div class="condition-body">
+          <div class="condition-explanation">You must immediately stop committing the sin. If you repent while continuing the sin, your tawbah is not valid.</div>
+          <div class="condition-evidence">"And those who, when they commit an immorality or wrong themselves, remember Allah and seek forgiveness for their sins." — Quran 3:135</div>
+        </div>
+      </div>
+
+      <div class="condition-card">
+        <div class="condition-header">
+          <div class="condition-num">3</div>
+          <div>
+            <div class="condition-title">Al-Azm — Firm Resolve</div>
+            <div class="condition-arabic-name">العَزْم</div>
+          </div>
+        </div>
+        <div class="condition-body">
+          <div class="condition-explanation">You must make a sincere and firm intention never to return to that sin. This must be genuine — not a mere wish.</div>
+          <div class="condition-evidence">"The most beloved deeds to Allah are those done consistently, even if they are small." — Bukhari 6464</div>
+        </div>
+      </div>
+
+      <div class="condition-card">
+        <div class="condition-header">
+          <div class="condition-num">4</div>
+          <div>
+            <div class="condition-title">Radd al-Mazalim</div>
+            <div class="condition-arabic-name">رَدّ المَظَالِم — if sin involved others</div>
+          </div>
+        </div>
+        <div class="condition-body">
+          <div class="condition-explanation">If your sin harmed another person — through theft, backbiting, or injustice — you must also restore their right or seek their forgiveness for tawbah to be complete.</div>
+          <div class="condition-evidence">"Whoever has wronged his brother with regard to his honour or anything else, let him seek his forgiveness today, before there is no dinar and no dirham." — Bukhari 2449</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ DUAS FOR TAWBAH ════════════════════════════════════════ -->
+  <section class="section" id="sec-duas">
+    <div class="section-header">
+      <div class="section-icon">🤲</div>
+      <div class="section-header-text">
+        <h2>Duas for Tawbah</h2>
+        <p>Authentic supplications from the Prophet (SAW)</p>
+      </div>
+    </div>
+    <div class="cards-wrap">
+
+      <div class="card">
+        <div class="card-number-bar"><span class="card-num">01</span><span class="card-name">Sayyid al-Istighfar — Master of Forgiveness</span></div>
+        <div class="card-body">
+          <div class="arabic-text">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ</div>
+          <div class="english-text">O Allah, You are my Lord. There is no god but You. You created me and I am Your slave. I am upon Your covenant and promise as best I can. I seek refuge in You from the evil of what I have done. I acknowledge Your blessing upon me, and I acknowledge my sin — so forgive me, for none forgives sins except You.</div>
+          <span class="source-tag"><span class="source-dot"></span>Sahih al-Bukhari 6306</span>
+          <div class="source-note">Whoever says this during the day with firm belief and dies before evening enters Paradise. Same applies for night.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-number-bar"><span class="card-num">02</span><span class="card-name">Dua of Adam and Hawwa (AS)</span></div>
+        <div class="card-body">
+          <div class="arabic-text">رَبَّنَا ظَلَمْنَا أَنْفُسَنَا وَإِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ</div>
+          <div class="english-text">Our Lord, we have wronged ourselves, and if You do not forgive us and have mercy upon us, we will surely be among the losers.</div>
+          <span class="source-tag"><span class="source-dot"></span>Quran 7:23</span>
+          <div class="source-note">The dua Allah taught Adam and Hawwa after their repentance — a model of complete humility.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-number-bar"><span class="card-num">03</span><span class="card-name">Dua of Yunus (AS) — Dua al-Karabat</span></div>
+        <div class="card-body">
+          <div class="arabic-text">لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ</div>
+          <div class="english-text">There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.</div>
+          <span class="source-tag"><span class="source-dot"></span>Quran 21:87 · Tirmidhi 3500</span>
+          <div class="source-note">"No Muslim calls upon Allah with these words in any matter except that Allah will respond to him." — Tirmidhi (Hasan Sahih)</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-number-bar"><span class="card-num">04</span><span class="card-name">General Istighfar</span></div>
+        <div class="card-body">
+          <div class="arabic-text">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ</div>
+          <div class="english-text">I seek forgiveness from Allah the Magnificent, besides Whom there is no god, the Ever-Living, the Self-Sustaining, and I repent to Him.</div>
+          <span class="source-tag"><span class="source-dot"></span>Abu Dawud 1517 · Tirmidhi 3577</span>
+          <div class="source-note">The Prophet (SAW) said: "Whoever says this, his sins will be forgiven even if he had fled from battle."</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-number-bar"><span class="card-num">05</span><span class="card-name">Forgiveness of All Sins</span></div>
+        <div class="card-body">
+          <div class="arabic-text">اللَّهُمَّ اغْفِرْ لِي خَطِيئَتِي وَجَهْلِي وَإِسْرَافِي فِي أَمْرِي، وَمَا أَنْتَ أَعْلَمُ بِهِ مِنِّي، اللَّهُمَّ اغْفِرْ لِي جِدِّي وَهَزْلِي وَخَطَئِي وَعَمْدِي وَكُلُّ ذَلِكَ عِنْدِي</div>
+          <div class="english-text">O Allah, forgive me my sin, my ignorance, my immoderation in my affairs, and what You know better than I about myself. O Allah, forgive me what I have done seriously and in jest, my mistakes and my deliberate acts — all of that is within me.</div>
+          <span class="source-tag"><span class="source-dot"></span>Bukhari 6398 · Muslim 2719</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-number-bar"><span class="card-num">06</span><span class="card-name">Mercy and Forgiveness — 100x Daily</span></div>
+        <div class="card-body">
+          <div class="arabic-text">رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ</div>
+          <div class="english-text">My Lord, forgive me and accept my repentance. Indeed, You are the Accepting of repentance, the Merciful.</div>
+          <span class="source-tag"><span class="source-dot"></span>Abu Dawud 1516 · Tirmidhi 3434</span>
+          <div class="source-note">The Prophet (SAW) said he would recite this 100 times in a single gathering.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-number-bar"><span class="card-num">07</span><span class="card-name">Between the Two Sajdahs</span></div>
+        <div class="card-body">
+          <div class="arabic-text">رَبِّ اغْفِرْ لِي، رَبِّ اغْفِرْ لِي</div>
+          <div class="english-text">My Lord, forgive me. My Lord, forgive me.</div>
+          <span class="source-tag"><span class="source-dot"></span>Ibn Majah 897 · Abu Dawud 874</span>
+          <div class="source-note">Recited in salah between the two prostrations. Sujood is a moment of particular closeness to Allah.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-number-bar"><span class="card-num">08</span><span class="card-name">Dua of Musa (AS)</span></div>
+        <div class="card-body">
+          <div class="arabic-text">رَبِّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي</div>
+          <div class="english-text">My Lord, indeed I have wronged myself, so forgive me.</div>
+          <span class="source-tag"><span class="source-dot"></span>Quran 28:16</span>
+          <div class="source-note">The sincere cry of Musa (AS) — a model of direct, immediate, humble repentance without hesitation.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-number-bar"><span class="card-num">09</span><span class="card-name">Purification of the Heart</span></div>
+        <div class="card-body">
+          <div class="arabic-text">اللَّهُمَّ طَهِّرْ قَلْبِي مِنَ النِّفَاقِ، وَعَمَلِي مِنَ الرِّيَاءِ، وَلِسَانِي مِنَ الْكَذِبِ، وَعَيْنِي مِنَ الْخِيَانَةِ، فَإِنَّكَ تَعْلَمُ خَائِنَةَ الْأَعْيُنِ وَمَا تُخْفِي الصُّدُورُ</div>
+          <div class="english-text">O Allah, purify my heart from hypocrisy, my deeds from showing off, my tongue from lying, and my eyes from treachery — for indeed You know the treachery of the eyes and what the chests conceal.</div>
+          <span class="source-tag"><span class="source-dot"></span>Al-Bayhaqi, Shu'ab al-Iman</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-number-bar"><span class="card-num">10</span><span class="card-name">After Wudu — The Full Prescription</span></div>
+        <div class="card-body">
+          <div class="arabic-text">مَا مِنْ مُسْلِمٍ يُذْنِبُ ذَنْبًا ثُمَّ يَتَوَضَّأُ فَيُحْسِنُ الْوُضُوءَ ثُمَّ يَقُومُ فَيُصَلِّي رَكْعَتَيْنِ ثُمَّ يَسْتَغْفِرُ اللَّهَ إِلَّا غَفَرَ اللَّهُ لَهُ</div>
+          <div class="english-text">No Muslim commits a sin, then performs wudu properly, then stands and prays two rak'ahs, then seeks forgiveness from Allah, except that Allah will forgive him.</div>
+          <span class="source-tag"><span class="source-dot"></span>Abu Dawud 1521 · Tirmidhi 406</span>
+          <div class="source-note">A full action the Prophet (SAW) prescribed: sin → wudu → 2 rak'ah → istighfar.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ DUAS FOR NAFS ══════════════════════════════════════════ -->
+  <section class="section" id="sec-nafs">
+    <div class="section-header">
+      <div class="section-icon">🛡️</div>
+      <div class="section-header-text">
+        <h2>Duas for the Nafs</h2>
+        <p>Asking Allah for strength over desires</p>
+      </div>
+    </div>
+    <div class="cards-wrap">
+
+      <div class="tip-bar" style="margin: 0 0 4px;">
+        <strong>Recommended daily:</strong> Add dua #2 and dua #6 from this section to your morning and evening adhkar for ongoing protection of the nafs.
+      </div>
+
+      <div class="card">
+        <div class="card-number-bar"><span class="card-num">01</span><span class="card-name">Refuge from the Evil of the Nafs</span></div>
+        <div class="card-body">
+          <div class="arabic-text">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَمِنْ شَرِّ كُلِّ دَابَّةٍ أَنْتَ آخِذٌ بِنَاصِيَتِهَا</div>
+          <div class="english-text">O Allah, I seek refuge in You from the evil of my own soul, and from the evil of every creature whose forelock is in Your hand.</div>
+          <span class="source-tag"><span class="source-dot"></span>Abu Dawud 4012 · Tirmidhi 3482</span>
+          <div class="source-note">The Prophet (SAW) taught this as daily protection from the self. Grade: Hasan Sahih.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-number-bar"><span class="card-num">02</span><span class="card-name">Grant My Nafs Its Taqwa</span></div>
+        <div class="card-body">
+          <div class="arabic-text">اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا أَنْتَ وَلِيُّهَا وَمَوْلَاهَا</div>
+          <div class="english-text">O Allah, grant my soul its God-consciousness and purify it — You are the best to purify it. You are its Guardian and its Master.</div>
+          <span class="source-tag"><span class="source-dot"></span>Sahih Muslim 2722</span>
+          <div class="source-note">One of the most powerful duas for purifying and disciplining the nafs, recorded directly from the Prophet (SAW).</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-number-bar"><span class="card-num">03</span><span class="card-name">Firmness of the Heart</span></div>
+        <div class="card-body">
+          <div class="arabic-text">يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ</div>
+          <div class="english-text">O Turner of the hearts, make my heart firm upon Your religion.</div>
+          <span class="source-tag"><span class="source-dot"></span>Tirmidhi 3522 — Hasan</span>
+          <div class="source-note">The Prophet (SAW) said this frequently. He explained that hearts are between two fingers of Allah — He turns them as He wills.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-number-bar"><span class="card-num">04</span><span class="card-name">Do Not Let Our Hearts Deviate</span></div>
+        <div class="card-body">
+          <div class="arabic-text">رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً إِنَّكَ أَنتَ الْوَهَّابُ</div>
+          <div class="english-text">Our Lord, do not let our hearts deviate after You have guided us, and grant us from Yourself mercy. Indeed, You are the Bestower.</div>
+          <span class="source-tag"><span class="source-dot"></span>Quran 3:8</span>
+          <div class="source-note">Asking Allah not to let desires or doubts pull the heart away after guidance has been granted.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-number-bar"><span class="card-num">05</span><span class="card-name">Protection from Laziness and Weak Will</span></div>
+        <div class="card-body">
+          <div class="arabic-text">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ وَالْجُبْنِ وَالْبُخْلِ وَالْهَرَمِ وَعَذَابِ الْقَبْرِ</div>
+          <div class="english-text">O Allah, I seek refuge in You from incapacity, laziness, cowardice, miserliness, extreme old age, and the punishment of the grave.</div>
+          <span class="source-tag"><span class="source-dot"></span>Bukhari 6367 · Muslim 2706</span>
+          <div class="source-note">Includes protection from al-kasal (laziness of the nafs) and al-ajz (inability to act rightly on what one knows).</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-number-bar"><span class="card-num">06</span><span class="card-name">Guidance, Righteousness and Chastity</span></div>
+        <div class="card-body">
+          <div class="arabic-text">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى</div>
+          <div class="english-text">O Allah, I ask You for guidance, righteousness, chastity, and contentment.</div>
+          <span class="source-tag"><span class="source-dot"></span>Sahih Muslim 2721</span>
+          <div class="source-note">Al-afaf here means restraint from what is forbidden — chastity of the eyes, tongue, and limbs. This dua directly asks for strength to resist desire.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-number-bar"><span class="card-num">07</span><span class="card-name">Protection from Arrogance of the Nafs</span></div>
+        <div class="card-body">
+          <div class="arabic-text">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكِبْرِ</div>
+          <div class="english-text">O Allah, I seek refuge in You from arrogance.</div>
+          <span class="source-tag"><span class="source-dot"></span>Nasai — authenticated by Al-Albani</span>
+          <div class="source-note">Pride is one of the core diseases of the nafs. This is a direct supplication against it.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-number-bar"><span class="card-num">08</span><span class="card-name">Firm Resolve Against Desires</span></div>
+        <div class="card-body">
+          <div class="arabic-text">اللَّهُمَّ إِنِّي أَسْأَلُكَ الثَّبَاتَ فِي الْأَمْرِ وَالْعَزِيمَةَ عَلَى الرُّشْدِ</div>
+          <div class="english-text">O Allah, I ask You for steadfastness in my affairs and firm resolve upon right guidance.</div>
+          <span class="source-tag"><span class="source-dot"></span>Nasai 1304 · Ahmad 23455 — Hasan Sahih</span>
+          <div class="source-note">Al-azimah ala al-rushd — the determination to choose what is right even when the nafs pulls toward what is easy or forbidden.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-number-bar"><span class="card-num">09</span><span class="card-name">Dua of Ibrahim (AS) — The Pure Heart</span></div>
+        <div class="card-body">
+          <div class="arabic-text">وَلَا تُخْزِنِي يَوْمَ يُبْعَثُونَ ۝ يَوْمَ لَا يَنفَعُ مَالٌ وَلَا بَنُونَ ۝ إِلَّا مَنْ أَتَى اللَّهَ بِقَلْبٍ سَلِيمٍ</div>
+          <div class="english-text">Do not disgrace me on the Day they are resurrected — the Day when neither wealth nor children will benefit anyone, except one who comes to Allah with a sound heart.</div>
+          <span class="source-tag"><span class="source-dot"></span>Quran 26:87-89</span>
+          <div class="source-note">Ibrahim (AS) asked for a qalb salim — a sound heart free from the disease of desire and attachment to other than Allah.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-number-bar"><span class="card-num">10</span><span class="card-name">Against the Unsatisfied Nafs</span></div>
+        <div class="card-body">
+          <div class="arabic-text">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ وَمِنْ قَلْبٍ لَا يَخْشَعُ وَمِنْ نَفْسٍ لَا تَشْبَعُ وَمِنْ دَعْوَةٍ لَا يُسْتَجَابُ لَهَا</div>
+          <div class="english-text">O Allah, I seek refuge in You from knowledge that does not benefit, a heart that does not humble itself, a nafs that is never satisfied, and a supplication that is not answered.</div>
+          <span class="source-tag"><span class="source-dot"></span>Muslim 2722 · Nasai 5444</span>
+          <div class="source-note">Nafs la tashba — a soul that is never satisfied — is a direct reference to the nafs al-ammara. This dua asks Allah to protect us from its dominance.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ DHIKR ══════════════════════════════════════════════════ -->
+  <section class="section" id="sec-dhikr">
+    <div class="section-header">
+      <div class="section-icon">📿</div>
+      <div class="section-header-text">
+        <h2>Dhikr After Tawbah</h2>
+        <p>Remembrance to follow and seal your repentance</p>
+      </div>
+    </div>
+    <div class="cards-wrap">
+
+      <div class="dhikr-card">
+        <div class="dhikr-top"><span class="dhikr-name">Istighfar — Core</span><span class="dhikr-count">100x daily</span></div>
+        <div class="dhikr-body">
+          <div class="arabic-text">أَسْتَغْفِرُ اللَّهَ</div>
+          <div class="english-text" style="margin-bottom:10px;">I seek forgiveness from Allah.</div>
+          <span class="source-tag"><span class="source-dot"></span>Bukhari 6307</span>
+        </div>
+      </div>
+
+      <div class="dhikr-card">
+        <div class="dhikr-top"><span class="dhikr-name">Tasbih</span><span class="dhikr-count">33x after salah</span></div>
+        <div class="dhikr-body">
+          <div class="arabic-text">سُبْحَانَ اللَّهِ</div>
+          <div class="english-text" style="margin-bottom:10px;">Glory be to Allah.</div>
+          <span class="source-tag"><span class="source-dot"></span>Muslim 597</span>
+        </div>
+      </div>
+
+      <div class="dhikr-card">
+        <div class="dhikr-top"><span class="dhikr-name">Tahmid</span><span class="dhikr-count">33x after salah</span></div>
+        <div class="dhikr-body">
+          <div class="arabic-text">الْحَمْدُ لِلَّهِ</div>
+          <div class="english-text" style="margin-bottom:10px;">All praise is due to Allah.</div>
+          <span class="source-tag"><span class="source-dot"></span>Muslim 597</span>
+        </div>
+      </div>
+
+      <div class="dhikr-card">
+        <div class="dhikr-top"><span class="dhikr-name">Takbir</span><span class="dhikr-count">34x after salah</span></div>
+        <div class="dhikr-body">
+          <div class="arabic-text">اللَّهُ أَكْبَرُ</div>
+          <div class="english-text" style="margin-bottom:10px;">Allah is the Greatest.</div>
+          <span class="source-tag"><span class="source-dot"></span>Muslim 597</span>
+        </div>
+      </div>
+
+      <div class="dhikr-card">
+        <div class="dhikr-top"><span class="dhikr-name">Tahlil</span><span class="dhikr-count">10x after Fajr & Maghrib</span></div>
+        <div class="dhikr-body">
+          <div class="arabic-text">لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</div>
+          <div class="english-text" style="margin-bottom:10px;">There is no god but Allah alone, with no partner. To Him belongs all sovereignty and praise, and He is over all things capable.</div>
+          <span class="source-tag"><span class="source-dot"></span>Tirmidhi 3474</span>
+        </div>
+      </div>
+
+      <div class="dhikr-card">
+        <div class="dhikr-top"><span class="dhikr-name">Hasbiyallah</span><span class="dhikr-count">7x morning & evening</span></div>
+        <div class="dhikr-body">
+          <div class="arabic-text">حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ</div>
+          <div class="english-text" style="margin-bottom:10px;">Allah is sufficient for me. There is no god but Him. In Him I place my trust. He is the Lord of the Mighty Throne.</div>
+          <span class="source-tag"><span class="source-dot"></span>Abu Dawud 5081</span>
+        </div>
+      </div>
+
+      <div class="dhikr-card">
+        <div class="dhikr-top"><span class="dhikr-name">Salawat on the Prophet (SAW)</span><span class="dhikr-count">10x morning & evening</span></div>
+        <div class="dhikr-body">
+          <div class="arabic-text">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ</div>
+          <div class="english-text" style="margin-bottom:10px;">O Allah, send prayers upon Muhammad and upon the family of Muhammad.</div>
+          <span class="source-tag"><span class="source-dot"></span>Tirmidhi 3477</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ HADITHS ════════════════════════════════════════════════ -->
+  <section class="section" id="sec-hadiths">
+    <div class="section-header">
+      <div class="section-icon">📖</div>
+      <div class="section-header-text">
+        <h2>Key Hadiths</h2>
+        <p>On the mercy of Allah and the door of tawbah</p>
+      </div>
+    </div>
+    <div class="cards-wrap">
+
+      <div class="hadith-card">
+        <div class="hadith-theme">Allah Rejoices at the Repentance of His Slave</div>
+        <div class="hadith-body">
+          <div class="hadith-text">"Allah is more delighted with the repentance of His slave than one of you who <strong>suddenly finds his lost camel</strong> in a barren desert — overcome with joy."</div>
+          <span class="source-tag"><span class="source-dot"></span>Sahih Muslim 2747</span>
+        </div>
+      </div>
+
+      <div class="hadith-card">
+        <div class="hadith-theme">The Door of Tawbah Remains Open</div>
+        <div class="hadith-body">
+          <div class="hadith-text">"Indeed, Allah <strong>stretches out His Hand during the night</strong> so that the sinner of the day may repent, and He stretches out His Hand during the day so that the sinner of the night may repent — until the sun rises from the west."</div>
+          <span class="source-tag"><span class="source-dot"></span>Sahih Muslim 2759</span>
+        </div>
+      </div>
+
+      <div class="hadith-card">
+        <div class="hadith-theme">Every Son of Adam Sins</div>
+        <div class="hadith-body">
+          <div class="hadith-text">"Every son of Adam commits sin, and <strong>the best of those who commit sins are those who repent</strong>."</div>
+          <span class="source-tag"><span class="source-dot"></span>Ibn Majah 4251 · Tirmidhi 2499 — Hasan</span>
+          <div class="source-note">Allah built into the human being the capacity to err, and paired it with the door of tawbah. This is a mercy.</div>
+        </div>
+      </div>
+
+      <div class="hadith-card">
+        <div class="hadith-theme">If You Did Not Sin, Allah Would Replace You</div>
+        <div class="hadith-body">
+          <div class="hadith-text">"By the One in Whose Hand is my soul, if you did not sin, Allah would do away with you and <strong>bring people who would sin, and they would seek forgiveness</strong>, and He would forgive them."</div>
+          <span class="source-tag"><span class="source-dot"></span>Sahih Muslim 2749</span>
+        </div>
+      </div>
+
+      <div class="hadith-card">
+        <div class="hadith-theme">Repentance Wipes Out What Came Before</div>
+        <div class="hadith-body">
+          <div class="hadith-text">"Islam wipes out whatever came before it, and <strong>repentance wipes out whatever came before it</strong>."</div>
+          <span class="source-tag"><span class="source-dot"></span>Sahih Muslim 121</span>
+          <div class="source-note">No sin is too great to be erased by sincere tawbah. This is a foundational principle of Islam.</div>
+        </div>
+      </div>
+
+      <div class="hadith-card">
+        <div class="hadith-theme">The Prophet (SAW) Made Tawbah 100 Times Daily</div>
+        <div class="hadith-body">
+          <div class="hadith-text">"O people! Turn to Allah in repentance and seek His forgiveness, for <strong>I make repentance to Him one hundred times every day</strong>."</div>
+          <span class="source-tag"><span class="source-dot"></span>Sahih Muslim 2702</span>
+          <div class="source-note">The Prophet (SAW) — whose past and future sins were forgiven — still made tawbah constantly. This is a way of life, not a one-time event.</div>
+        </div>
+      </div>
+
+      <div class="hadith-card">
+        <div class="hadith-theme">Good Deeds Remove Evil Deeds</div>
+        <div class="hadith-body">
+          <div class="hadith-text">"Indeed, <strong>good deeds remove evil deeds</strong>. That is a reminder for those who remember."</div>
+          <span class="source-tag"><span class="source-dot"></span>Quran 11:114</span>
+          <div class="source-note">After tawbah, follow with good deeds. The door of mercy swings both ways.</div>
+        </div>
+      </div>
+
+      <div class="hadith-card">
+        <div class="hadith-theme">The Window of Accepted Repentance</div>
+        <div class="hadith-body">
+          <div class="hadith-text">"Allah accepts the repentance of His slave <strong>so long as the death rattle has not yet reached his throat</strong>."</div>
+          <span class="source-tag"><span class="source-dot"></span>Tirmidhi 3537 — Hasan</span>
+          <div class="source-note">The door remains open until the very last moment. Do not delay.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ CHECKLIST ══════════════════════════════════════════════ -->
+  <section class="section" id="sec-checklist">
+    <div class="section-header">
+      <div class="section-icon">✅</div>
+      <div class="section-header-text">
+        <h2>Tawbah Checklist</h2>
+        <p>Tap each step as you complete it</p>
+      </div>
+    </div>
+
+    <div class="cards-wrap">
+      <div class="checklist-group">
+        <div class="checklist-section-header">Intention and Heart</div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-num">1</span>
+          <div class="check-text">Find a quiet, private moment alone with Allah.</div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-num">2</span>
+          <div class="check-text">Make a sincere intention in your heart that this tawbah is for the sake of Allah alone — not out of fear of people.</div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-num">3</span>
+          <div class="check-text">Sit with genuine remorse <em>(al-nadam)</em>. Let the weight of the sin settle on your heart.</div>
+        </div>
+      </div>
+
+      <div class="checklist-group">
+        <div class="checklist-section-header">Purification</div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-num">4</span>
+          <div class="check-text">Make full wudu <em>(ablution)</em>.</div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-num">5</span>
+          <div class="check-text">Pray two rak'ahs sincerely <em>(Salat al-Tawbah)</em>. The Prophet (SAW) said this is a means of forgiveness. (Abu Dawud 1521)</div>
+        </div>
+      </div>
+
+      <div class="checklist-group">
+        <div class="checklist-section-header">The Duas</div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-num">6</span>
+          <div class="check-text">Recite <em>Sayyid al-Istighfar</em> slowly and with presence. (Duas tab, #01)</div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-num">7</span>
+          <div class="check-text">Make personal dua in your own language. Speak to Allah directly. Name the sin. Ask specifically for forgiveness.</div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-num">8</span>
+          <div class="check-text">Recite the <em>Dua of Yunus (AS)</em> — La ilaha illa anta subhanaka inni kuntu minaz zalimin.</div>
+        </div>
+      </div>
+
+      <div class="checklist-group">
+        <div class="checklist-section-header">Commitment</div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-num">9</span>
+          <div class="check-text">Make a firm resolve <em>(al-azm)</em> to never return to the sin.</div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-num">10</span>
+          <div class="check-text">If the sin involved another person, write down a plan to restore their right or seek their forgiveness.</div>
+        </div>
+      </div>
+
+      <div class="checklist-group">
+        <div class="checklist-section-header">Follow-Through</div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-num">11</span>
+          <div class="check-text">Follow up with good deeds. Allah says: <em>"Indeed, good deeds remove evil deeds."</em> (Quran 11:114)</div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-num">12</span>
+          <div class="check-text">Add <em>Sayyid al-Istighfar</em> to your morning and evening adhkar going forward.</div>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-num">13</span>
+          <div class="check-text">Do not despair and do not revisit the sin with guilt after sincerely repenting — trust in the promise of Allah.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="btn-home" onclick="switchTab('home')">
+    <span class="nav-icon">🕌</span>
+    <span class="nav-label">Home</span>
+  </button>
+  <button class="nav-btn" id="btn-conditions" onclick="switchTab('conditions')">
+    <span class="nav-icon">📋</span>
+    <span class="nav-label">Conditions</span>
+  </button>
+  <button class="nav-btn" id="btn-duas" onclick="switchTab('duas')">
+    <span class="nav-icon">🤲</span>
+    <span class="nav-label">Duas</span>
+  </button>
+  <button class="nav-btn" id="btn-nafs" onclick="switchTab('nafs')">
+    <span class="nav-icon">🛡️</span>
+    <span class="nav-label">Nafs</span>
+  </button>
+  <button class="nav-btn" id="btn-dhikr" onclick="switchTab('dhikr')">
+    <span class="nav-icon">📿</span>
+    <span class="nav-label">Dhikr</span>
+  </button>
+  <button class="nav-btn" id="btn-hadiths" onclick="switchTab('hadiths')">
+    <span class="nav-icon">📖</span>
+    <span class="nav-label">Hadiths</span>
+  </button>
+  <button class="nav-btn" id="btn-checklist" onclick="switchTab('checklist')">
+    <span class="nav-icon">✅</span>
+    <span class="nav-label">Checklist</span>
+  </button>
+</nav>
+
+<script>
+  const tabs = ['home','conditions','duas','nafs','dhikr','hadiths','checklist'];
+
+  function switchTab(name) {
+    tabs.forEach(t => {
+      document.getElementById('sec-' + t).classList.remove('active');
+      const btn = document.getElementById('btn-' + t);
+      if (btn) btn.classList.remove('active');
+    });
+    document.getElementById('sec-' + name).classList.add('active');
+    const activeBtn = document.getElementById('btn-' + name);
+    if (activeBtn) activeBtn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  function toggleCheck(item) {
+    const box = item.querySelector('.check-box');
+    box.classList.toggle('checked');
+    item.classList.toggle('checked');
+  }
+</script>
+</body>
+</html>
